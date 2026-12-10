@@ -1,0 +1,31 @@
+{{- /*
+  Skifteren mellem de to indgange: Privat og Erhverv.
+
+  To rigtige links, ikke en knap med JavaScript. Den indgang, man IKKE står
+  i, fører til sin egen forside. Det giver tre ting, en scriptet knap ikke
+  kan:
+
+    · den virker uden JavaScript, og en søgemaskine kan følge begge veje
+    · hver side har én entydig tilstand, som kan ses i adresselinjen —
+      ingen kan sidde fast i en indgang, de ikke valgte
+    · ingen husket tilstand, så en privat besøgende, der én gang kiggede på
+      erhverv, møder ikke erhvervsmenuen måneder senere uden at vide hvorfor
+
+  Hvilken halvdel der er aktiv, afgøres af SIDEN i header.html, ikke af
+  browseren.
+
+  Parametre:
+    erhverv     true på en erhvervsside, false ellers
+    stoerrelse  klasser til polstring og skriftstørrelse (mobil og
+                skrivebord har hver sin)
+    klasse      ekstra klasser på rammen
+*/ -}}
+{{- $e := .erhverv -}}
+{{- $aktiv := "bg-skovbund text-taage shadow-sm" -}}
+{{- $ro := "text-tekst-daempet hover:text-skovbund hover:bg-birk" -}}
+<div class="flex items-center gap-0.5 rounded-full border border-lav/60 bg-white/80 p-1 {{ .klasse | default "" }}" role="group" aria-label="Vælg indgang">
+  <a href="/" class="rounded-full font-semibold text-center transition-colors {{ .stoerrelse }} {{ if $e }}{{ $ro }}{{ else }}{{ $aktiv }}{{ end }}"
+     {{- if not $e }} aria-current="true"{{ end }}>Privat</a>
+  <a href="/til-virksomheder/" class="rounded-full font-semibold text-center transition-colors {{ .stoerrelse }} {{ if $e }}{{ $aktiv }}{{ else }}{{ $ro }}{{ end }}"
+     {{- if $e }} aria-current="true"{{ end }}>Erhverv</a>
+</div>
