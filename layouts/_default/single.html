@@ -260,7 +260,12 @@
 {{- with $p.process }}
 <section class="section-padding bg-birk">
   <div class="container-width [&>*]:max-w-3xl px-4 sm:px-6">
-    <h2 class="text-2xl font-semibold text-skovbund mb-6">Hvad indeholder et trivselsprogram?</h2>
+    {{/* Overskriften var laast til trivselssiden, men proces-blokken bruges
+         ogsaa andre steder — en workshop indeholder ikke et trivselsprogram.
+         proces_titel lader siden sige, hvad dens egne trin hedder. Udelades
+         den, staar der uaendret "Hvad indeholder et trivselsprogram?", som
+         foer. Samme moenster som temaer_titel laengere nede. */}}
+    <h2 class="text-2xl font-semibold text-skovbund mb-6">{{ $p.proces_titel | default "Hvad indeholder et trivselsprogram?" }}</h2>
     <div class="space-y-4">
       {{- range . }}
       <div class="flex gap-4 p-4 bg-white rounded-lg border border-lav/40">
