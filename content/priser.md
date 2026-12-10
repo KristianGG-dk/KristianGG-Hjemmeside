@@ -23,6 +23,7 @@ prices:
       - Individuel tilpasning
       - Hjemmeøvelser inkluderet
     badge: Mest valgte
+    note: Samme pris, uanset om vi arbejder med samtale, åndedræt eller noget tredje.
   - title: Walk & Talk
     price: "1200"
     duration: 1,5 time · Fysisk fremmøde

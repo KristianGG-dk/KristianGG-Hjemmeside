@@ -333,8 +333,13 @@
 {{/* FAQ */}}
 {{- with $p.detalje_billede }}
 <section class="px-4 sm:px-6 pt-4">
+  {{/* Bredderne var laast til 420/640/860. Ikke alle motiver findes i de tre
+       bredder — baad-morgen er fx skaaret i 640/960/1280 — og et motiv uden
+       dem gav tre doede filnavne i srcset. detalje_bredder lader siden sige,
+       hvilke bredder dens eget motiv faktisk HAR. Udelades den, er det
+       uaendret 420/640/860. */}}
   <div class="container-width">{{ partial "billede.html" (dict "navn" . "alt" $p.detalje_alt
-     "forhold" 1.333 "bredder" (slice 420 640 860) "sizes" "94vw") }}</div>
+     "forhold" (or $p.detalje_forhold 1.333) "bredder" (or $p.detalje_bredder (slice 420 640 860)) "sizes" "94vw") }}</div>
 </section>
 {{- end }}
 
