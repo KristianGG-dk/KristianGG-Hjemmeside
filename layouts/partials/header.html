@@ -20,7 +20,7 @@
      Foer stod den baade som menupunkt og som en roed "Tag kontakt"-knap, og
      knappen gik til sms: frem for kontaktsiden. To punkter om det samme,
      hvoraf det ene ikke foerte hen, hvor det lovede. */}}
-{{- $menu := slice
+{{- $privat := slice
     (dict "titel" "Psykoterapi" "url" "/til-dig/psykoterapi/" "under" (slice
        (dict "titel" "Stress og overbelastning" "url" "/til-dig/stress/")
        (dict "titel" "Angst og uro"             "url" "/til-dig/angst/")
@@ -35,13 +35,62 @@
     (dict "titel" "Kontakt"     "url" "/kontakt/" "fremhaev" true)
 -}}
 
+{{/* ERHVERVSINDGANGEN
+
+     De otte sider til virksomheder, kommuner og organisationer stod foer
+     kun i footeren. En indkoeber, der landede paa forsiden, havde ingen vej
+     derhen uden at rulle helt ned - de var i praksis usynlige i menuen.
+
+     Indgangen vaelges af SIDEN, ikke af browseren: ingen JavaScript, ingen
+     husket tilstand, intet nogen kan sidde fast i. Lander man paa en
+     erhvervsside, staar erhvervsmenuen der med det samme, ogsaa hvis man
+     kom direkte fra et soegeresultat.
+
+     "Om mig" og "Kontakt" staar i BEGGE menuer. De er lige relevante for
+     et menneske og for en indkoeber, og ved at gaa igen beholder de deres
+     interne links fra alle sider.
+
+     Priser staar kun i privatmenuen. Prissiden rummer de faste priser paa
+     de individuelle ydelser; erhvervsopgaver afregnes efter aftale. De
+     erhvervssider, der har brug for den, linker selv derhen. */}}
+{{- $erhvervsmenu := slice
+    (dict "titel" "Virksomheder" "url" "/til-virksomheder/" "under" (slice
+       (dict "titel" "Workshops"          "url" "/til-virksomheder/workshops/")
+       (dict "titel" "Foredrag"           "url" "/til-virksomheder/foredrag/")
+       (dict "titel" "Medarbejdertrivsel" "url" "/til-virksomheder/trivsel/")))
+    (dict "titel" "Kommuner" "url" "/til-kommuner/" "under" (slice
+       (dict "titel" "Individuelle borgerforløb" "url" "/til-kommuner/borgerforloeb/")
+       (dict "titel" "Særforanstaltninger"       "url" "/til-kommuner/saerforanstaltninger/")
+       (dict "titel" "Faglig vikardækning"       "url" "/til-kommuner/vikardaekning/")))
+    (dict "titel" "Organisationer" "url" "/til-organisationer/")
+    (dict "titel" "Om mig"         "url" "/om/")
+    (dict "titel" "Kontakt"        "url" "/kontakt/" "fremhaev" true)
+-}}
+
+{{/* Erhvervssiderne ligger i tre grene. hasPrefix frem for en liste, saa en
+     ny underside under en af dem selv finder den rigtige menu. */}}
+{{- $erhverv := or (hasPrefix $sti "/til-virksomheder/") (hasPrefix $sti "/til-kommuner/") (hasPrefix $sti "/til-organisationer/") -}}
+{{- $menu := cond $erhverv $erhvervsmenu $privat -}}
+
+
 <header class="bg-taage/95 backdrop-blur border-b border-lav/40 sticky top-0 z-40">
   <div class="container-width px-4 sm:px-6">
     <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
 
+      {{/* Undertitlen ved logoet er flyttet ud af menulinjen.
+
+           container-width er laast til 1104 px. Logo med undertitel (343)
+           plus menulinjen (793) gav 1152 - headeren var derfor klemt ved
+           ENHVER skaermbredde fra lg og op, og under 1280 px skubbede den
+           hele siden vandret ud. Det gjaldt allerede foer skifteren; den
+           goer det bare synligt.
+
+           Undertitlen fylder 197 px af de 1152. Den staar ordret i footeren
+           paa hver eneste side og i LocalBusiness-markuppen, saa hverken
+           laeseren eller en soegemaskine mister oplysningen. Til gengaeld er
+           der nu plads til skifteren - og til et menupunkt mere en dag. */}}
       <a href="/" class="flex items-baseline gap-2 min-h-[44px] py-2 flex-none">
         <span class="font-display text-xl sm:text-2xl font-semibold text-skovbund">Kristian GG</span>
-        <span class="hidden lg:inline text-xs text-tekst-daempet">Reg. psykoterapeut &amp; naturterapeut</span>
       </a>
 
       {{/* Desktop */}}
@@ -49,7 +98,13 @@
            så den kan nås uden mus og uden JavaScript. Forældrepunktet er
            fortsat et almindeligt link til siden selv — man behøver ikke åbne
            undermenuen for at komme videre. */}}
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Hovedmenu">
+      {{/* Skifteren staar foerst i menulinjen, foer punkterne. Den afgoer,
+           hvad resten af linjen viser, og skal derfor laeses foerst - baade
+           med oejnene og af en skaermlaeser. */}}
+      <div class="hidden lg:flex items-center gap-3">
+        {{ partial "indgangsskifter.html" (dict "erhverv" $erhverv "stoerrelse" "px-3 py-1.5 text-xs" "klasse" "flex-none") }}
+
+      <nav class="flex items-center gap-1" aria-label="Hovedmenu">
         {{- range $menu }}
         {{- if .under }}
         <div class="relative group">
@@ -72,6 +127,7 @@
         {{- end }}
         {{- end }}
       </nav>
+      </div>
 
       {{/* Mobil — ren HTML, ingen JavaScript */}}
       <details class="lg:hidden relative group">
@@ -81,6 +137,10 @@
           <span aria-hidden="true" class="text-sm">Menu</span>
         </summary>
         <nav class="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-lg border border-lav/40 p-2 z-50" aria-label="Hovedmenu, mobil">
+          {{/* Skifteren staar oeverst i mobilmenuen, foer punkterne, af
+               samme grund som paa skrivebordet. Halvdelene er brede nok til
+               en tommelfinger. */}}
+          {{ partial "indgangsskifter.html" (dict "erhverv" $erhverv "stoerrelse" "flex-1 px-3 py-2.5 text-sm min-h-[44px] flex items-center justify-center" "klasse" "mb-2") }}
           <a href="/" class="mobile-link">Forside</a>
           {{- range $menu }}
           <a href="{{ .url }}" class="mobile-link"{{ if eq $sti .url }} aria-current="page"{{ end }}>{{ .titel }}</a>
