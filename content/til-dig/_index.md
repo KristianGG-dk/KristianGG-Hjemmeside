@@ -22,8 +22,12 @@ hjaelp:
 
 services:
   - icon: ""
+    title: "Åndedrætsterapi"
+    description: "Enkle åndedrætsøvelser til stress, angst og indre uro — som del af et forløb, som selvstændige sessioner og som workshops."
+    href: "/til-dig/aandedraetsterapi/"
+  - icon: ""
     title: "Nervesystemet & ro"
-    description: "Arbejde med stress, angst, søvnproblemer og tankemylder gennem kroppen — åndedrætsterapi, mindfulness og somatiske øvelser."
+    description: "Arbejde med stress, angst, søvnproblemer og tankemylder gennem kroppen — mindfulness, somatiske øvelser og arbejde med søvn."
     href: "/til-dig/nervesystemet/"
   - icon: ""
     title: "Naturterapi"

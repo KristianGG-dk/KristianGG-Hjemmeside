@@ -180,7 +180,11 @@ proev('Engelske fund finder danske sider — aekvivalensgrupperne', () => {
       resume: '', emneord: ['ecotherapy'] }] }, null, 2));
   try {
     const ud = execFileSync('node', [path.join(R, 'vurder.mjs'), uge], { encoding: 'utf8' });
-    assert.match(ud, /nervesystemet/, 'engelsk aandedraetsstudie skal finde den danske nervesystemside');
+    // Foer /til-dig/aandedraetsterapi/ fandtes, var nervesystemsiden den
+    // naermeste danske side paa et aandedraetsstudie. Nu findes der en side,
+    // der handler om netop det, og den vinder. Det er den rigtige opfoersel:
+    // et fund om langsom vejrtraekning skal pege paa aandedraetssiden.
+    assert.match(ud, /aandedraetsterapi/, 'engelsk aandedraetsstudie skal finde den danske aandedraetsside');
     assert.doesNotMatch(ud, /Ingen eksisterende side deler nok emner/, 'begge fund skulle finde en side');
     assert.match(ud, /\*\*A\./);
   } finally { fs.unlinkSync(fil); }

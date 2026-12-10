@@ -350,7 +350,8 @@ try {
 
 if (forsamtale) {
   const skal = ['/', '/kontakt/', '/til-dig/', '/til-dig/psykoterapi/', '/til-dig/naturterapi/',
-    '/til-dig/stress/', '/til-dig/angst/', '/til-dig/soevnproblemer/', '/til-dig/nervesystemet/'];
+    '/til-dig/stress/', '/til-dig/angst/', '/til-dig/soevnproblemer/', '/til-dig/nervesystemet/',
+    '/til-dig/aandedraetsterapi/'];
   const uden = [];
   for (const sti of skal) {
     const hh = sidensHtml.get(BASE + sti) || (sti === '/' ? forsideHtml : null);

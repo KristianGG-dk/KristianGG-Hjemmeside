@@ -142,7 +142,8 @@ const F = toml(path.join(ROD, 'data', 'forsamtale.toml'));
 
 const SKAL_HAVE = ['/', '/kontakt/', '/til-dig/', '/til-dig/psykoterapi/',
   '/til-dig/naturterapi/', '/til-dig/stress/', '/til-dig/angst/',
-  '/til-dig/soevnproblemer/', '/til-dig/nervesystemet/'];
+  '/til-dig/soevnproblemer/', '/til-dig/nervesystemet/',
+  '/til-dig/aandedraetsterapi/'];
 
 // Hvor den IKKE maa staa. Erhvervssiderne saelger aftaler, kurserne har egen
 // tilmelding, og /priser/ siger det allerede to gange. Begrundelserne staar
