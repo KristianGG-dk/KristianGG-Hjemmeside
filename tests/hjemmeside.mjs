@@ -11,7 +11,7 @@
      B. Kontaktformularen kan modtage en henvendelse, og den kan naa frem.
      C. Konverteringsmaalingen er FORBEREDT, men IKKE AKTIVERET.
      D. Den optjente soegevaerdi er intakt: adresser, canonical, robots,
-        sitemap og de 96 viderestillinger.
+        sitemap og alle viderestillinger (antallet staar i VENTEDE_VIDERESTILLINGER).
 
    Bygget skal findes i public/. Byg med:
        hugo --minify --buildFuture
@@ -477,14 +477,23 @@ else {
   if (!fejl.some((f) => f.includes('robots.txt'))) ok('robots.txt: /admin/ blokeret, sitemap henvist, resten aabent');
 }
 
-// De 96 viderestillinger. De baerer soegevaerdien fra de gamle adresser.
+// Viderestillingerne. De baerer soegevaerdien fra de gamle adresser.
+//
+// Tallet stod foer fem steder i denne blok. Det staar nu ét, saa det ikke
+// kan naa at komme i utakt med sig selv, naar det aendrer sig.
+//
+// 96 -> 98: /til-kommuner/saerforanstaltninger/ er fjernet som side, og
+// adressen har faaet en 301 med og uden skraastreg, saa den indekserede
+// adresse ikke svarer 404.
+const VENTEDE_VIDERESTILLINGER = 98;
+
 const nt = laes(path.join(ROD, 'netlify.toml'));
 const blokke = [...nt.matchAll(/\[\[redirects\]\]\s*\n\s*from\s*=\s*"([^"]+)"\s*\n\s*to\s*=\s*"([^"]+)"\s*\n\s*status\s*=\s*(\d+)/g)];
 const antalBlokke = (nt.match(/^\[\[redirects\]\]/gm) || []).length;
-if (antalBlokke !== 96) {
-  x(`netlify.toml har ${antalBlokke} viderestillinger, ventede 96 — gamle adresser mister deres soegevaerdi`);
-} else if (blokke.length !== 96) {
-  x(`${96 - blokke.length} viderestilling(er) kunne ikke laeses — formen skal vaere from/to/status`);
+if (antalBlokke !== VENTEDE_VIDERESTILLINGER) {
+  x(`netlify.toml har ${antalBlokke} viderestillinger, ventede ${VENTEDE_VIDERESTILLINGER} — gamle adresser mister deres soegevaerdi`);
+} else if (blokke.length !== VENTEDE_VIDERESTILLINGER) {
+  x(`${VENTEDE_VIDERESTILLINGER - blokke.length} viderestilling(er) kunne ikke laeses — formen skal vaere from/to/status`);
 } else {
   const ikke301 = blokke.filter((b) => b[3] !== '301').map((b) => b[1]);
   if (ikke301.length) x(`viderestillinger uden status 301: ${ikke301.join(', ')} — soegevaerdi overfoeres ikke`);
@@ -493,7 +502,7 @@ if (antalBlokke !== 96) {
     .map((b) => `${b[1]} → ${b[2]}`);
   if (doede.length) x(`viderestillinger peger paa sider, der ikke findes: ${doede.slice(0, 5).join(', ')}`);
   if (!ikke301.length && !doede.length) {
-    ok('alle 96 viderestillinger er 301 og peger paa en side, der findes');
+    ok(`alle ${VENTEDE_VIDERESTILLINGER} viderestillinger er 301 og peger paa en side, der findes`);
   }
 }
 

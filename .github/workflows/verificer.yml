@@ -42,7 +42,7 @@ jobs:
       # gratis forsamtale staar oeverst de rigtige steder, at
       # kontaktformularen kan tage imod en henvendelse, at
       # konverteringsmaalingen er forberedt men IKKE aktiveret, og at
-      # soegevaerdien er intakt (canonical, robots, sitemap, de 96
+      # soegevaerdien er intakt (canonical, robots, sitemap og alle
       # viderestillinger). Ingen browser, intet netvaerk - laeser kun public/.
       - name: Hjemmesidens krav
         run: node tests/hjemmeside.mjs
