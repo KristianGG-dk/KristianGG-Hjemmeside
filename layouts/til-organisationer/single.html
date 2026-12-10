@@ -1,3 +1,11 @@
+{{ define "schema" }}
+  {{/* Siden havde ingen schema-blok og fik derfor hverken Service- eller
+       FAQPage-markup, selv om den er en ydelsesside paa linje med de
+       oevrige. Begge partialer renderer intet, naar front matter mangler. */}}
+  {{ partial "jsonld/service.html" . }}
+  {{ partial "jsonld/faqpage.html" . }}
+{{ end }}
+
 {{ define "main" }}
 {{- $p := .Params -}}
 {{- $b := .Site.Data.business -}}
@@ -5,10 +13,19 @@
 {{/* Hero */}}
 <section class="bg-gradient-to-b from-mos-lys to-taage py-16 px-4 sm:px-6">
   <div class="container-width">
-    <div class="max-w-3xl">
-      <h1 class="text-[2rem] sm:text-4xl md:text-5xl font-semibold text-skovbund leading-tight mb-2">{{ $p.hero_title | default .Title }}</h1>
-      {{- with $p.hero_subtitle }}<p class="text-xl text-mos font-semibold mb-6">{{ . }}</p>{{- end }}
-      {{ partial "kontakt-knapper.html" (dict "business" $b) }}</div>
+    {{/* Siden var den eneste ydelsesside helt uden foto. hero_billede giver
+         den samme to-spaltede hero som single.html. Udelades feltet, staar
+         hero'en uaendret i én spalte, som foer. */}}
+    <div class="grid {{ if $p.hero_billede }}lg:grid-cols-2 gap-10 lg:gap-14 items-center{{ end }}">
+      <div class="{{ if not $p.hero_billede }}max-w-3xl{{ end }}">
+        <h1 class="text-[2rem] sm:text-4xl md:text-5xl font-semibold text-skovbund leading-tight mb-2">{{ $p.hero_title | default .Title }}</h1>
+        {{- with $p.hero_subtitle }}<p class="text-xl text-mos font-semibold mb-6">{{ . }}</p>{{- end }}
+        {{ partial "kontakt-knapper.html" (dict "business" $b) }}</div>
+      {{- with $p.hero_billede }}
+      <div>{{ partial "billede.html" (dict "navn" . "alt" $p.hero_alt "forhold" (or $p.hero_forhold 0.8)
+        "bredder" (or $p.hero_bredder (slice 420 640 860)) "sizes" "(min-width: 1024px) 46vw, 92vw" "prioritet" true) }}</div>
+      {{- end }}
+    </div>
   </div>
 </section>
 
@@ -126,7 +143,7 @@
 <section class="section-padding bg-birk">
   <div class="container-width px-4 sm:px-6">
     <div class="max-w-3xl">
-      <h2 class="text-2xl font-semibold text-skovbund mb-4">Hvorfor Det Betyder Noget</h2>
+      <h2 class="text-2xl font-semibold text-skovbund mb-4">Hvorfor det betyder noget</h2>
       <p class="text-tekst-daempet leading-relaxed mb-6">Medarbejdere i sociale indsatser arbejder under høje følelsesmæssige krav og belastning. Forskning i psykisk arbejdsmiljø viser, at manglende håndtering af belastning kan føre til:</p>
       <ul class="space-y-3 mb-6">
         {{- range . }}
@@ -159,11 +176,24 @@
 </section>
 {{- end }}
 
+{{/* FAQ */}}
+{{- with .Params.faq }}
+<section class="section-padding bg-birk">
+  <div class="container-width [&>*]:max-w-3xl px-4 sm:px-6">
+    <h2 class="text-2xl font-semibold text-skovbund mb-6">Ofte stillede spørgsmål</h2>
+    {{ partial "faq-accordion.html" . }}
+  </div>
+</section>
+{{- end }}
+
 {{/* CTA */}}
 <section class="section-padding bg-skovbund text-taage">
   <div class="container-width px-4 sm:px-6 text-center">
-    <h2 class="text-2xl md:text-3xl font-semibold text-white mb-4">Interesseret i et samarbejde?</h2>
-    <p class="text-mos-lys text-lg mb-8 max-w-2xl mx-auto">Kontakt mig for en uforpligtende snak om forløb og mulige aftaleformer.</p>
+    {{/* Overskrift og tekst var låst i skabelonen. cta_heading og cta_text
+         lader siden sige sit eget, som paa de øvrige ydelsessider. Udelades
+         de, staar der uændret det samme som før. */}}
+    <h2 class="text-2xl md:text-3xl font-semibold text-white mb-4">{{ $p.cta_heading | default "Interesseret i et samarbejde?" }}</h2>
+    <p class="text-mos-lys text-lg mb-8 max-w-2xl mx-auto">{{ $p.cta_text | default "Kontakt mig for en uforpligtende snak om forløb og mulige aftaleformer." }}</p>
     {{ partial "kontakt-knapper.html" (dict "business" $b "variant" "lys" "klasse" "flex flex-col items-center") }}
   </div>
 </section>

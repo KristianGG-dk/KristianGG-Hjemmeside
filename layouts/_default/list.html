@@ -72,7 +72,10 @@
 {{/* Body content */}}
 {{- with .Content }}
 <section class="section-padding bg-birk">
-  <div class="container-width [&>*]:max-w-3xl px-4 sm:px-6 prose prose-gray">
+  {{/* Samme prosa-opsaetning som single.html. Uden prose-a:text-mos fik et
+       link i broedteksten paa en sektionsside Tailwinds standardfarve og
+       saa ud som et fremmedelement ved siden af resten af sitet. */}}
+  <div class="container-width [&>*]:max-w-3xl px-4 sm:px-6 prose prose-gray prose-headings:text-skovbund prose-headings:font-semibold prose-a:text-mos prose-strong:text-skovbund">
     {{ . }}
   </div>
 </section>
