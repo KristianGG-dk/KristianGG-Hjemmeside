@@ -6,10 +6,6 @@ hero_subtitle: "Specialiseret pædagogisk og terapeutisk bistand til kommunale i
 
 services:
   - icon: ""
-    title: "Pæd. særforanstaltninger"
-    description: "Specialiseret pædagogisk støtte til udsatte unge og borgere med komplekse behov. Erfaring fra botilbud og asylcentre."
-    href: "/til-kommuner/saerforanstaltninger/"
-  - icon: ""
     title: "Vikardækning"
     description: "Faglig og kvalificeret vikardækning til sociale institutioner og botilbud. Psykoterapeut-baggrund sikrer faglig kvalitet."
     href: "/til-kommuner/vikardaekning/"

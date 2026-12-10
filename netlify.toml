@@ -346,17 +346,37 @@
   to = "/til-dig/stress/"
   status = 301
 
-# Search Console: 404 crawlet 18. jun. 2026. Sidens emne findes som
-# selvstændigt afsnit "Ungestøtte" på destinationen, og destinationens title
-# er "Pædagogiske særforanstaltninger og ungestøtte på Fyn". Entydig.
+# Search Console: 404 crawlet 18. jun. 2026. Pegede før på
+# /til-kommuner/saerforanstaltninger/, hvis title var "Pædagogiske
+# særforanstaltninger og ungestøtte på Fyn". Den side er fjernet, og emnet
+# har ikke længere én side for sig. Oversigten dækker det, der er tilbage:
+# vikardækning og individuelle borgerforløb til udsatte unge og borgere.
 [[redirects]]
   from = "/unge-stotte/"
-  to = "/til-kommuner/saerforanstaltninger/"
+  to = "/til-kommuner/"
   status = 301
 
 [[redirects]]
   from = "/unge-stotte"
-  to = "/til-kommuner/saerforanstaltninger/"
+  to = "/til-kommuner/"
+  status = 301
+
+# /til-kommuner/saerforanstaltninger/ er fjernet. Siden var indekseret, så
+# uden denne regel ville adressen svare 404 og tage sin søgeværdi med sig.
+#
+# Destinationen er vikardækningssiden, ikke oversigten: den fjernede sides
+# egen H1 var "Vikardækning til pædagogiske særforanstaltninger", og dens
+# underrubrik lovede "specialiseret og stabil vikarbistand". Den, der landede
+# dér, ledte efter en vikar. Det er præcis, hvad destinationen handler om, og
+# de to sider konkurrerede i forvejen om det samme.
+[[redirects]]
+  from = "/til-kommuner/saerforanstaltninger/"
+  to = "/til-kommuner/vikardaekning/"
+  status = 301
+
+[[redirects]]
+  from = "/til-kommuner/saerforanstaltninger"
+  to = "/til-kommuner/vikardaekning/"
   status = 301
 
 # Search Console: 404 crawlet 18. maj 2026. Taksonomien flyttede fra
